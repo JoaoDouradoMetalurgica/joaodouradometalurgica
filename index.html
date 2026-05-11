@@ -1,0 +1,59 @@
+:root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: rgba(255, 255, 255, 0.08);
+    --accent: #d90429; 
+    --text-main: #ffffff;
+    --text-dim: #a0a0a0;
+    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Adicione esta variável para controlar a altura do cabeçalho */
+    --header-height: 90px;
+}
+
+/* --- Header --- */
+header {
+    position: fixed; 
+    width: 100%; 
+    top: 0; 
+    z-index: 1000;
+    height: var(--header-height); /* Define a altura fixa */
+    background: rgba(10, 10, 10, 0.85); 
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    height: 100%; /* Ocupa a altura do header */
+}
+
+/* --- Hero --- */
+.hero {
+    /* Use min-height para garantir que o conteúdo caiba em qualquer tela */
+    min-height: 100vh; 
+    display: flex; 
+    align-items: center; 
+    position: relative;
+    /* O padding-top compensa o cabeçalho fixo */
+    padding-top: var(--header-height); 
+    background: linear-gradient(to right, rgba(10,10,10,0.9), transparent), 
+                url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover; 
+    background-position: center;
+}
+
+/* --- Ajuste para Celular --- */
+@media (max-width: 1024px) {
+    :root {
+        --header-height: 70px; /* Reduz a altura do header no mobile */
+    }
+    .about-grid, .portfolio-grid, .footer-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    
+    /* Garante que o título não fique grande demais em telas pequenas */
+    .hero h1 {
+        font-size: clamp(2.5rem, 8vw, 4rem);
+    }
+}
